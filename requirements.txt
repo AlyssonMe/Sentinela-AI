@@ -1,0 +1,20 @@
+# Instalar estes pacotes Python com:
+# python3 -m pip install -r backend/requirements.txt
+fastapi>=0.110,<1
+uvicorn>=0.29,<1
+python-dotenv>=1,<2
+
+# Requisitos externos (nao instalar com pip):
+# - Python 3.8+ com pip e venv
+# - Node.js 22.12+ e npm (backend/package.json e frontend/package.json)
+# - Ubuntu: clamscan e freshclam (pacotes clamav e clamav-freshclam)
+# - Ubuntu: whois (pacote whois), usado pelo Investigador Digital
+# - Ubuntu: iptables, ip6tables e ss (pacotes iptables e iproute2)
+# - curl para as tarefas de inicializacao do VS Code
+# - Persistencia opcional: netfilter-persistent (pacote iptables-persistent)
+# - Autorizacao Polkit opcional: pkexec, sudo e policykit-1
+#
+# Instalar dependencias JavaScript do frontend:
+# npm ci --prefix frontend
+#
+# O backend Node.js nao possui dependencias npm externas.

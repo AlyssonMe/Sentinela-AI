@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+
+notify_error() {
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send --urgency=critical "Sentinela AI" "$1"
+    else
+        printf 'Sentinela AI: %s\n' "$1" >&2
+    fi
+}
+
+target=sentinela-ai.target
+if ! systemctl --user daemon-reload || ! systemctl --user start "$target"; then
+    notify_error "Não foi possível iniciar os serviços. Consulte 'systemctl --user status $target'."
+    exit 1
+fi
+
+attempt=0
+while [ "$attempt" -lt 30 ]; do
+    if curl --fail --silent --max-time 1 http://127.0.0.1:3001/api/v1/health >/dev/null \
+        && curl --fail --silent --max-time 1 http://127.0.0.1:3002/api/iptables/rules >/dev/null \
+        && curl --fail --silent --max-time 1 http://127.0.0.1:5173/ >/dev/null; then
+        exec xdg-open http://127.0.0.1:5173/
+    fi
+    attempt=$((attempt + 1))
+    sleep 1
+done
+
+notify_error "Os serviços não ficaram prontos. Consulte 'systemctl --user status $target'."
+exit 1
